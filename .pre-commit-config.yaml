@@ -1,34 +1,39 @@
+# Run with `prek run --all-files` (recommended) or `pre-commit run --all-files`
 repos:
-- repo: https://github.com/pre-commit/pre-commit-hooks
-  rev: v4.5.0
-  hooks:
-  - id: check-yaml
-    args: [--allow-multiple-documents]
-  - id: end-of-file-fixer
-  - id: trailing-whitespace
-- repo: local
-  hooks:
-  - id: flutter-format
-    name: Flutter Format
-    entry: dart format
-    language: system
-    types: [dart]
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+      - id: check-merge-conflict
+      - id: check-toml
+      - id: check-yaml
+        args: [--allow-multiple-documents]
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
 
-  - id: flutter-analyze
-    name: Flutter Analyze
-    entry: make analyze
-    language: system
-    types: [dart]
-    pass_filenames: false
+  - repo: local
+    hooks:
+      - id: dart-format
+        name: Dart Format
+        entry: dart format
+        language: system
+        types: [dart]
 
-  - id: flutter-test
-    name: Flutter Test
-    entry: make test
-    language: system
-    types: [dart]
-    pass_filenames: false
+      - id: dart-analyze
+        name: Dart Analyze
+        entry: make analyze
+        language: system
+        types: [dart]
+        pass_filenames: false
 
-- repo: https://github.com/google/keep-sorted
-  rev: v0.7.1
-  hooks:
-  - id: keep-sorted
+      - id: dart-test
+        name: Dart Test
+        entry: make test
+        language: system
+        types: [dart]
+        pass_filenames: false
+
+  - repo: https://github.com/google/keep-sorted
+    rev: v0.7.1
+    hooks:
+      - id: keep-sorted

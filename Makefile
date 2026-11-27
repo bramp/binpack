@@ -1,38 +1,34 @@
-.PHONY: all format analyze test test-ci fix clean upgrade pub-outdated
+.PHONY: all install format format-check analyze test test-ci fix upgrade pub-outdated clean
 
-## Run all checks (format, analyze, test)
-all: format analyze test
+all: format-check analyze test
 
-## Format all Dart code
+install:
+	dart pub get
+
 format:
 	dart format .
 
-## Run the analyzer across all packages
+format-check:
+	dart format --output=none --set-exit-if-changed .
+
 analyze:
 	dart analyze
 
-## Run all tests
 test:
 	dart test
 
-## Run all tests for CI
-test-ci: test
+test-ci: format-check analyze
+	dart test --reporter=compact
 
-## Target for the GitHub actions
-test-app-ci: test-ci
-
-## Apply auto-fixes
 fix:
 	dart fix --apply
+	dart format .
 
-## Check for outdated dependencies in all directories
 pub-outdated:
 	dart pub outdated
 
-## Upgrade dependencies
-upgrade: pub-outdated
+upgrade:
 	dart pub upgrade --major-versions --tighten
 
-## Delete build artifacts
 clean:
 	rm -rf .dart_tool/
