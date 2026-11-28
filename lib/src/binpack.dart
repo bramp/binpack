@@ -17,10 +17,7 @@ final class EntryItem extends LinkedListEntry<EntryItem> {
 /// each rectangle ended up.
 class Result<K> {
   /// Create a new Result with discards and placements.
-  const Result({
-    this.discards = const [],
-    this.placements = const [],
-  });
+  const Result({this.discards = const [], this.placements = const []});
 
   /// The rectangles that didn't fit.
   final List<K> discards;
@@ -122,10 +119,7 @@ class Binpacker<K> {
 
   /// Returns the index where [element] should be in the [start] sorted list.
   /// Uses the area of the elements to make the decision.
-  static EntryItem? _quickLowerBound(
-    EntryItem? start,
-    Rectangle element,
-  ) {
+  static EntryItem? _quickLowerBound(EntryItem? start, Rectangle element) {
     // Use a linear search
     final area = element.area;
     for (var i = start; i != null; i = i.next) {
@@ -198,10 +192,7 @@ class Binpacker<K> {
       );
     }
 
-    return Result(
-      discards: _discards,
-      placements: _placements,
-    );
+    return Result(discards: _discards, placements: _placements);
   }
 
   /// Pack the rectangles in to the space, possibly after reordering.
